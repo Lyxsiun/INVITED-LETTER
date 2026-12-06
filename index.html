@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #ffe5ed;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #d84e75;
+}
+
+/* Background hearts */
+.hearts span {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8eae;
+    font-size: 20px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Envelope */
+#envelopePage {
+    text-align: center;
+}
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+#envelopePage h3 {
+    margin: 20px;
+    color: #e65c83;
+}
+
+/* Main card */
+#mainPage {
+    display: none;
+    width: 90%;
+    max-width: 350px;
+    background: #fff0f4;
+    border: 3px solid #e77c99;
+    border-radius: 8px;
+    box-shadow: 5px 5px 0 #e9a2b5;
+    text-align: center;
+    overflow: hidden;
+}
+
+.topbar {
+    background: #ff9eb8;
+    padding: 10px;
+    text-align: left;
+    color: white;
+    font-weight: bold;
+    border-bottom: 2px solid #e77c99;
+}
+
+.dots {
+    float: right;
+}
+
+.content {
+    padding: 20px 15px;
+}
+
+.content h2 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.content p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.character {
+    font-size: 75px;
+    margin: 15px;
+    animation: bounce 1.5s infinite;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    min-height: 65px;
+    position: relative;
+}
+
+button {
+    padding: 9px 20px;
+    background: #ffb4c7;
+    color: #a33356;
+    border: 2px solid #d96b8a;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#yes {
+    background: #ff779c;
+    color: white;
+}
+
+#no {
+    position: relative;
+    z-index: 5;
+    touch-action: none;
+}
+
+#result {
+    display: none;
+    padding: 20px;
+    font-weight: bold;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- Envelope -->
+<div id="envelopePage">
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <h3>Hai bilqis imoet! ❤️</h3>
+    <p>klik gambarnya cil</p>
+</div>
+
+<!-- Main Page -->
+<div id="mainPage">
+
+    <div class="topbar">
+        YOU ARE INVITED TO
+        <span class="dots">● ● ●</span>
+    </div>
+
+    <div class="content">
+
+        <h2>♥ ♥ ♥ ♥ ♥ ♥ ♥</h2>
+
+        <p>
+            makasih yah udah ngertiin akuh ❤️<br>
+            ayo kita ngopag?!?!
+        </p>
+
+        <div class="character">🐱💗🐱</div>
+
+        <div class="buttons">
+            <button id="yes" onclick="sayYes()">YES</button>
+            <button id="no">NO</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Result -->
+<div id="result">
+    💗 YAYYYY! 💗
+    <br><br>
+    Alhamdulillah ❤️
+    <br>
+    tggl 11 jgn lupa yh lur
+    <br><br>
+    💕 MAKASII BOCIL IMOET 💕
+</div>
+
+<script>
+
+// Floating hearts
+const heartContainer = document.getElementById("hearts");
+
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("span");
+    heart.innerHTML = ["❤","💕","💗","💖"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 6) + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    heartContainer.appendChild(heart);
+}
+
+// Open letter
+function openLetter() {
+    document.getElementById("envelopePage").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+}
+
+// YES button
+function sayYes() {
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("result").style.display = "block";
+}
+
+// RUNAWAY CLICK
+const noButton = document.getElementById("no");
+
+function escapeButton() {
+
+    const padding = 15;
+
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+    const randomX = Math.max(padding, Math.random() * maxX);
+    const randomY = Math.max(padding, Math.random() * maxY);
+
+    noButton.style.position = "fixed";
+    noButton.style.left = randomX + "px";
+    noButton.style.top = randomY + "px";
+}
+
+// Kabur saat mouse mendekat
+noButton.addEventListener("mouseenter", escapeButton);
+
+// Kabur saat disentuh
+noButton.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    escapeButton();
+}, { passive: false });
+
+// Kabur saat diklik
+noButton.addEventListener("click", function(e) {
+    e.preventDefault();
+    escapeButton();
+});
+
+</script>
+
+</body>
+</html>
